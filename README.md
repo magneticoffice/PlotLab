@@ -25,9 +25,13 @@ User manual: [PDF](PlotLab_User_Manual_EN.pdf) · [Word](PlotLab_User_Manual_EN.
 
 ## Authors
 
-Copyright (C) 2026 Chun-Chuen Yang  
-Department of Physics, National Central University, Taiwan  
-國立中央大學 物理學系
+Chun-Chuen Yang（楊仲準）  
+Magnetic and Energy Materials Laboratory, Department of Physics, National Central University, Taiwan  
+國立中央大學物理學系 磁性與能源材料實驗室
+
+Copyright (C) 2026 Chun-Chuen Yang
+
+[線上版 Online version](https://sites.google.com/view/magneticenergylab/%E5%85%AC%E7%94%A8%E7%A8%8B%E5%BC%8F/%E7%A7%91%E5%AD%B8%E7%B9%AA%E5%9C%96%E7%A8%8B%E5%BC%8F) · [實驗室網站 Laboratory website](https://sites.google.com/view/magneticenergylab/)
 
 ## License
 
