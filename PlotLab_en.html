@@ -292,7 +292,7 @@ body.obj #objPanel{display:flex}
 #objPanel>header b{color:#ffe08a;font-weight:600}
 #objPanel>header .pdt{font-weight:700}
 #objPanel>header button{width:28px;height:24px;font-size:18px;color:#fff;border-radius:3px}
-#objPanel>header button:hover{background:#c42b1c}
+#objPanel>header button:hover{background:#c42b1c;color:#fff}#objPanel>header #objClose{width:auto;padding:0 10px;font:700 13px Arial,"Microsoft JhengHei",sans-serif;background:#fff;color:#b3261e;white-space:nowrap}#objPanel>header #objClose:hover{background:#c42b1c;color:#fff}
 .pdbody{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr)}
 #objTree{overflow:auto;background:#fff;border-right:1px solid #c3c8cf;padding:3px 0;font-size:12.5px}
 #objBody{background:#fff}
@@ -379,12 +379,12 @@ body.obj #objPanel{display:flex}
   </div>
   <div id="statusbar"><div id="gStatus"></div><div id="stInfo"></div></div>
   <nav id="bnav"></nav>
-  <section id="objPanel" aria-live="polite"><header><span class="pdt" data-i18n="pdTitle"></span><span>—</span><b id="objTitle"></b><span style="flex:1"></span><button id="objClose" aria-label="close">×</button></header><div class="pdbody"><div id="objTree"></div><div id="objBody"></div></div></section>
+  <section id="objPanel" aria-live="polite"><header><span class="pdt" data-i18n="pdTitle"></span><span>—</span><b id="objTitle"></b><span style="flex:1"></span><button id="objClose" aria-label="close"></button></header><div class="pdbody"><div id="objTree"></div><div id="objBody"></div></div></section>
   <div id="modalRoot"></div>
   <div id="toast"></div>
   <div id="drop"></div>
 </div>
-<input type="file" id="fileIn" multiple hidden accept=".csv,.txt,.dat,.tsv,.xy,.prn,.asc,.xye,.chi,.gr,.xlsx,.xls,.ods,.json,.opj,.ogw,.ogm,.ogs,.opju,.ogwu,.ogmu,.zip,.xrdml,.brml,.ras,.rasx,.uxd,.udf,.mdi,.cpi,.gsa,.gss,.gsas,.fxye,.esd,.prf,.sub,.x_y,.raw,.plotlab">
+<input type="file" id="fileIn" multiple hidden accept=".csv,.txt,.dat,.tsv,.xy,.prn,.asc,.xye,.chi,.gr,.xlsx,.xls,.ods,.json,.opj,.ogw,.ogm,.ogs,.opju,.ogwu,.ogmu,.zip,.xrdml,.brml,.ras,.rasx,.uxd,.udf,.mdi,.cpi,.gsa,.gss,.gsas,.fxye,.esd,.prf,.gpx,.fgr,.sub,.x_y,.raw,.plotlab">
 <input type="file" id="projIn" hidden accept=".json,.plotlab">
 <script id="labkit">
 /* LabKit 1.0 (2026-12-28) — shared module of the LabWeb programs: Origin-style interactive figures, export
@@ -428,7 +428,7 @@ const cmap = (t, n) => { if (typeof n === 'function') return n(Math.min(1, Math.
 const IC = { ptr: 'M4 2l9 8-4 .6 2.4 4.6-2 1L7 11.6 4 14z', zbox: 'M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M8 5v6M5 8h6', zin: 'M7 2a5 5 0 100 10A5 5 0 007 2zM11 11l4 4M7 5v4M5 7h4', zout: 'M7 2a5 5 0 100 10A5 5 0 007 2zM11 11l4 4M5 7h4', home: 'M2 8l6-6 6 6M4 7v7h8V7', pan: 'M8 1v14M1 8h14M8 1L6 3M8 1l2 2M8 15l-2-2M8 15l2-2M1 8l2-2M1 8l2 2M15 8l-2-2M15 8l-2 2', lens: 'M7 2a5 5 0 100 10A5 5 0 007 2zM11 11l4 4M4.5 6a3 3 0 012-1.6', read: 'M8 1v5M8 10v5M1 8h5M10 8h5M8 7.5v1', text: 'M3 3h10M8 3v11M3 3v2M13 3v2M6 14h4', line: 'M2 14L14 2', arrow: 'M2 14L13 3M13 3H7.5M13 3v5.5', rect: 'M2 4h12v8H2z', oval: 'M8 4c4 0 6 2 6 4s-2 4-6 4-6-2-6-4 2-4 6-4z', hline: 'M1 8h3M6 8h4M12 8h3', vline: 'M8 1v3M8 6v4M8 12v3', grid: 'M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12', leg: 'M2 3h12v10H2zM4 6h3M9 6h3M4 10h3M9 10h3', undo: 'M6 3L2 7l4 4M2 7h7a4 4 0 010 8H7', redo: 'M10 3l4 4-4 4M14 7H7a4 4 0 000 8h2', fmt: 'M8 5.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM8 1v2.5M8 12.5V15M1 8h2.5M12.5 8H15M3 3l1.8 1.8M11.2 11.2L13 13M13 3l-1.8 1.8M4.8 11.2L3 13', del: 'M3 4h10M6 4V2h4v2M4 4l1 10h6l1-10', img: 'M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3M10.5 6h.1', csv: 'M8 2v8M5 7l3 3 3-3M2 13h12' };
 class Plot {
   constructor(box, id, name) { this.id = id; this.name = name || (() => id); this.S = S0(); this.un = []; this.re = []; this.tool = 'ptr'; plots.set(id, this); this.box = typeof box === 'string' ? document.getElementById(box) : box; this.box.classList.add('lk');
-    this.bar = h('div', { class: 'lk-bar', role: 'toolbar' }); this.cv = h('canvas', { class: 'lk-cv', tabindex: 0 }); this.tip = h('div', { class: 'lk-tip' }); this.rb = h('div', { class: 'lk-rb' }); this.wrap = h('div', { class: 'lk-wrap' }, this.cv, this.tip, this.rb); this.msg = h('div', { class: 'lk-msg' }); this.box.replaceChildren(this.bar, this.wrap, this.msg); this.buildBar(); this.bind(); let w0 = 0; new ResizeObserver(() => { const w = this.wrap.clientWidth; if (!w) w0 = 0; else if (Math.abs(w - w0) > 1 || this.late) { w0 = w; requestAnimationFrame(() => this.draw()); } }).observe(this.wrap); if (STY[id]) this.S = Object.assign(S0(), clone(STY[id])); }
+    this.bar = h('div', { class: 'lk-bar', role: 'toolbar' }); this.cv = h('canvas', { class: 'lk-cv', tabindex: 0 }); this.tip = h('div', { class: 'lk-tip' }); this.rb = h('div', { class: 'lk-rb' }); this.wrap = h('div', { class: 'lk-wrap' }, this.cv, this.tip, this.rb); this.msg = h('div', { class: 'lk-msg' }); this.box.replaceChildren(this.bar, this.wrap, this.msg); this.buildBar(); this.bind(); let w0 = 0, w1 = 0, t1 = 0; /* 捲軸出現／消失造成寬度來回時，停在較窄的一邊，避免每幀重畫 */ new ResizeObserver(() => { const w = this.wrap.clientWidth, t = performance.now(); if (!w) w0 = 0; else if (Math.abs(w - w0) > 1 || this.late) { if (!this.late && w > w0 && w - w0 < 40 && Math.abs(w - w1) <= 1 && t - t1 < 400) return; w1 = w0; w0 = w; t1 = t; requestAnimationFrame(() => this.draw()); } }).observe(this.wrap); if (STY[id]) this.S = Object.assign(S0(), clone(STY[id])); }
   set(spec) { this.sp = spec; this.room = 0; this.ex = 0; this.draw(); return this; }
   push() { this.un.push(JSON.stringify(this.S)); if (this.un.length > 60) this.un.shift(); this.re = []; }
   chg() { STY[this.id] = this.S; this.draw(); touch(); this.onChg && this.onChg(); }
@@ -476,7 +476,7 @@ class Plot {
       c.strokeStyle = a.color; c.fillStyle = a.color; c.lineWidth = a.w; c.setLineDash(DASH[a.dash] || []); c.beginPath(); if (a.t === 'rect') c.rect(x1, y1, x2 - x1, y2 - y1); else if (a.t === 'oval') c.ellipse((x1 + x2) / 2, (y1 + y2) / 2, Math.abs(x2 - x1) / 2, Math.abs(y2 - y1) / 2, 0, 0, 6.2832); else { c.moveTo(x1, y1); c.lineTo(x2, y2); } c.stroke(); c.setLineDash([]); if (a.t === 'arrow') { const q = Math.atan2(y2 - y1, x2 - x1), r = 5 + 2.5 * a.w; c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - r * Math.cos(q - .4), y2 - r * Math.sin(q - .4)); c.lineTo(x2 - r * Math.cos(q + .4), y2 - r * Math.sin(q + .4)); c.fill(); } H.push({ k: 'ann:' + a.id, seg: a.t === 'line' || a.t === 'arrow' ? [x1, y1, x2, y2] : null, b: [Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)], z: 9 }); });
     if (live && this.sel) { const s = H.find(o => o.k === this.sel); if (s && s.b) { c.strokeStyle = '#2a78d6'; c.lineWidth = .8; c.setLineDash([3, 2]); c.strokeRect(s.b[0] - 2, s.b[1] - 2, s.b[2] + 4, s.b[3] + 4); c.setLineDash([]); } } return H; }
   audit() { const c = h('canvas'); c.width = c.height = 8; const T = [], G = this.g, H = this.paint(c.getContext('2d'), 1, false), t = H.filter(o => /^(xt|yt|leg|lab:|ann:)/.test(o.k) && !o.seg), hit = (a, b) => a[0] < b[0] + b[2] - 1 && b[0] < a[0] + a[2] - 1 && a[1] < b[1] + b[3] - 1 && b[1] < a[1] + a[3] - 1; const ax = H.filter(o => o.k === 'x' || o.k === 'y').map(o => o.k === 'y' ? { k: 'ynum', b: [o.b[0] + 4, o.b[1], o.b[2] - 14, o.b[3]] } : { k: 'xnum', b: [o.b[0], o.b[1] + 9, o.b[2], o.b[3] - 14] }), A0 = [...t, ...ax]; for (let i = 0; i < A0.length; i++) for (let j = i + 1; j < A0.length; j++) if (hit(A0[i].b, A0[j].b)) T.push(A0[i].k + ' × ' + A0[j].k); for (const o of t) { if (o.b[0] < -1 || o.b[1] < -1 || o.b[0] + o.b[2] > PG.w + (this.ex || 0) + 1 || o.b[1] + o.b[3] > PG.h + 1) T.push(o.k + ' outside page'); const n = this.D.filter(d => d[0] > o.b[0] && d[0] < o.b[0] + o.b[2] && d[1] > o.b[1] && d[1] < o.b[1] + o.b[3]).length; if (n) T.push(`${o.k} covers ${n} points`); } this.draw(); return T; }
-  draw() { if (!this.sp) return; const w = this.wrap.clientWidth; this.late = !w; if (!w) return; const d = window.devicePixelRatio || 1, W = PG.w + (this.ex || 0), k = w / W * d; this.k = w / W; this.cv.width = Math.round(W * k); this.cv.height = Math.round(PG.h * k); this.cv.style.height = PG.h * this.k + 'px'; this.grew = 0; this.H = this.paint(this.cv.getContext('2d'), k, true); this.hi = null; if (this.grew) this.draw(); }
+  draw(w = this.wrap.clientWidth) { if (!this.sp) return; this.late = !w; if (!w) return; const d = window.devicePixelRatio || 1, W = PG.w + (this.ex || 0), k = w / W * d; this.k = w / W; this.cv.width = Math.round(W * k); this.cv.height = Math.round(PG.h * k); this.cv.style.height = PG.h * this.k + 'px'; this.grew = 0; this.H = this.paint(this.cv.getContext('2d'), k, true); this.hi = null; if (this.grew) this.draw(w); }
   canvas(dpi = 300) { const c = h('canvas'), k = dpi / 72; const go = () => { this.grew = 0; c.width = Math.round((PG.w + (this.ex || 0)) * k); c.height = Math.round(PG.h * k); this.paint(c.getContext('2d'), k, false); }; go(); if (this.grew) go(); this.maps && this.wrap.clientWidth && this.draw(); return c; }
   png(dpi) { const c = this.canvas(dpi); return pngBlob(c, dpi); }
   rows() { const s = (this.sp.series || []).filter((q, i) => this.ser(q, i).show), xt = plain(this.S.x.title ?? this.sp.x?.title ?? 'x'), yt = plain(this.S.y.title ?? this.sp.y?.title ?? 'y'), sp = t => { const m = t.match(/^(.*?)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/); return m ? [m[1], m[2]] : [t, '']; }, R = [[], [], []], n = Math.max(0, ...s.map(q => q.x.length)); s.forEach(q => { const [a, b] = sp(xt), [u, v] = sp(yt), nm = plain(q.name || q.id); R[0].push(a, u); R[1].push(b, v); R[2].push(nm, nm); if (q.e) { R[0].push('Error'); R[1].push(v); R[2].push(nm + ' (1σ)'); } }); for (let j = 0; j < n; j++) R.push(s.flatMap(q => [q.x[j] ?? '', q.y[j] ?? '', ...(q.e ? [q.e[j] ?? ''] : [])])); return this.sp.data ? this.sp.data() : R; }
@@ -521,7 +521,9 @@ function panel(P, key, ev) { closePanel(); const S = P.S, sp = P.sp; let first =
   else if (key.startsWith('ann:')) { P.push(); first = false; const a = P.own(key.slice(4)); T = L('物件', 'Object'); B = [sec(T, a.t === 'text' ? [txt(L('文字', 'Text'), a.text, v => a.text = v, 1), font(a.f)] : [col(L('顏色', 'Colour'), a.color, v => a.color = v), num(L('粗細', 'Width'), a.w, nz(v => a.w = v)), dash(a.dash, v => a.dash = v)], h('button', { type: 'button', onclick: () => { P.sel = key; P.act('del'); } }, L('刪除', 'Delete')))]; }
   else if (key.startsWith('ref:')) { T = L('參考線', 'Reference line'); B = [refS(key[4])]; }
   else { T = L('圖面', 'Figure'); B = [gridS(), refS('x'), refS('y'), sec(L('曲線（點選編輯）', 'Curves (click to edit)'), (sp.series || []).map(s => h('button', { type: 'button', onclick: () => panel(P, 'ser:' + s.id) }, plain(s.name || s.id)))), sec(L('圖面', 'Figure'), col(L('背景', 'Background'), S.bg, v => S.bg = v), h('button', { type: 'button', onclick: () => { P.push(); P.S = S0(); P.chg(); closePanel(); } }, L('全部恢復規範預設', 'Reset to the style guide')))]; }
-  PN = h('div', { class: 'lk-pn', role: 'dialog', 'data-no-i18n': '' }, h('header', {}, h('b', {}, T), h('button', { type: 'button', 'aria-label': L('關閉', 'Close'), onclick: () => { P.sel = null; P.draw(); closePanel(); } }, '×')), ...B); const hd = PN.firstChild; hd.onpointerdown = e => { if (e.target.tagName === 'BUTTON') return; const r = PN.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; hd.setPointerCapture(e.pointerId); hd.onpointermove = q => { PN.style.left = q.clientX - dx + 'px'; PN.style.top = q.clientY - dy + 'px'; PN.style.right = 'auto'; PN.style.bottom = 'auto'; }; hd.onpointerup = () => { hd.onpointermove = null; }; }; document.body.append(PN); }
+  PN = h('div', { class: 'lk-pn', role: 'dialog', 'data-no-i18n': '' }, h('header', {}, h('b', {}, T), h('button', { type: 'button', 'aria-label': L('關閉', 'Close'), onclick: () => { P.sel = null; P.draw(); closePanel(); } }, L('✕ 關閉視窗', '✕ Close'))), ...B); const hd = PN.firstChild; hd.onpointerdown = e => { if (e.target.tagName === 'BUTTON') return; const x0 = PN.offsetLeft, y0 = PN.offsetTop, cx = e.clientX, cy = e.clientY; hd.setPointerCapture(e.pointerId); hd.onpointermove = q => { PN.style.left = x0 + q.clientX - cx + 'px'; PN.style.top = y0 + q.clientY - cy + 'px'; }; hd.onpointerup = () => { hd.onpointermove = null; }; }; PN.lkP = P; if (getComputedStyle(P.box).position === 'static') P.box.style.position = 'relative'; P.box.append(PN); midPanel(); }
+// the panel sits in the middle of its figure and moves with it, independent of the length of the page or of an embedding frame
+function midPanel() { const W = PN.lkP.wrap, w = W.clientWidth, H = W.clientHeight; PN.style.width = Math.min(360, w - 12) + 'px'; PN.style.maxHeight = Math.max(300, H - 16) + 'px'; PN.style.left = W.offsetLeft + Math.max(6, (w - PN.offsetWidth) / 2) + 'px'; PN.style.top = W.offsetTop + (H - PN.offsetHeight) / 2 + 'px'; }
 /* ===== files ===== */
 const enc = new TextEncoder(), CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c; } return t; })(), crc = u => { let c = ~0; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
 const u8 = async d => typeof d === 'string' ? enc.encode(d) : d instanceof Blob ? new Uint8Array(await d.arrayBuffer()) : d;
@@ -564,9 +566,16 @@ async function onW(k, src, f, T, sh, i0, out, prog) { if (CP.src !== src) wk(src
 let lock = Promise.resolve(); function run(...a) { const p = lock.then(() => run1(...a)); lock = p.catch(() => {}); return p; } // one job at a time: the workers are shared
 async function run1(src, f, T, sh, prog) { const out = new Array(T.length); let i = 0, t1 = 0, dn = 0; const fn = globalThis[f] || (run1.c = run1.c || {})[f] || (run1.c[f] = new Function(src + `;return ${f}`)()), pr = () => prog && prog(++dn, T.length); CP.last = { src, f, T, sh }; const one = async () => { const t = performance.now(); out[i] = await fn(T[i], sh); i++; pr(); t1 = performance.now() - t; await new Promise(r => setTimeout(r, 0)); }; if (CP.mode !== 'multi' || !CP.ok) await one(); if (CP.mode !== 'one' && CP.ok && CP.hw > 1 && T.length - i > 1 && (CP.mode === 'multi' || (T.length - i) * t1 > 150)) { const k = Math.min(T.length - i, CP.best || Math.max(2, CP.hw - 1)); try { const n = T.length - i, ms = await onW(k, src, f, T, sh, i, out, pr); CP.now = { k, sp: t1 ? n * t1 / ms : 0 }; compUI(); return out; } catch (e) { if (e.message !== 'worker') throw e; CP.ok = false; dn = i; } } while (i < T.length) await one(); CP.now = { k: 1 }; compUI(); return out; }
 async function speed() { const q = CP.last; if (!q) return L('請先執行一次計算', 'Run a calculation first'); const r = {}; let c = [1]; for (let k = 2; k < CP.hw; k *= 2) c.push(k); if (CP.hw > 1) c.push(CP.hw); for (const k of c) { const T = Array.from({ length: Math.max(3, 2 * k) }, (_, i) => q.T[i % q.T.length]); await onW(k, q.src, q.f, T.slice(0, k), q.sh, 0, []); r[k] = T.length / await onW(k, q.src, q.f, T, q.sh, 0, []); } CP.log = r; CP.best = c.reduce((a, b) => r[b] > r[a] * 1.05 ? b : a); compUI(); return ''; }
-function compUI() { const E = UI.cp && document.getElementById(UI.cp); if (!E) return; E.classList.add('lk'); const m = h('span', { class: 'lk-msg' }), n = CP.now; m.textContent = L(`偵測到 ${CP.hw} 個邏輯核心`, `${CP.hw} logical cores`) + (n ? L(`；上次使用 ${n.k} 執行緒`, `; last run used ${n.k} thread(s)`) + (n.sp > 1.05 ? L(`，約 ${n.sp.toFixed(1)} 倍速`, `, about ${n.sp.toFixed(1)}×`) : '') : '') + (CP.ok ? '' : L('；瀏覽器不允許背景執行緒', '; background threads are blocked')); const s = h('select', { onchange: e => { CP.mode = e.target.value; try { localStorage.setItem('lk_cp', CP.mode); } catch { } } }, [['auto', L('自動（選最快）', 'Automatic (fastest)')], ['one', L('單執行緒', 'Single thread')], ['multi', L('多核心', 'Multi-core')]].map(([v, t]) => h('option', { value: v, selected: v === CP.mode }, t))); E.replaceChildren(h('div', { class: 'lk-r' }, h('label', {}, L('運算方式 ', 'Computing '), s), h('button', { type: 'button', class: 'lk-b', onclick: async e => { m.textContent = L('測速中…', 'Testing…'); e.target.disabled = true; try { const t = await speed(); if (t) { m.textContent = t; e.target.disabled = false; } } catch (x) { m.textContent = x.message; e.target.disabled = false; } } }, L('重新測速', 'Speed test')), m), CP.log ? h('table', { class: 'lk-tb' }, Object.keys(CP.log).map(k => h('tr', {}, h('td', {}, L(`${k} 執行緒`, `${k} thread(s)`)), h('td', {}, (CP.log[k] / CP.log[1]).toFixed(2) + '×'), h('td', { style: 'width:50%' }, h('div', { style: `height:8px;border-radius:4px;background:var(--lk-a);width:${100 * CP.log[k] / Math.max(...Object.values(CP.log))}%` }))))) : ''); }
-const CSS = '.lk{--lk-a:#2a78d6}.lk-bar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:3px;border:1px solid #c9d0da;border-bottom:0;background:#eef1f6;border-radius:6px 6px 0 0}.lk-bar button{width:30px;height:30px;min-height:30px;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:#1e2a44;cursor:pointer;display:grid;place-items:center;font:600 11px Arial,sans-serif}.lk-bar button.lk-t{width:auto;padding:0 7px;border-color:#b9c3d1;background:#fff}.lk-bar button:hover{background:#dbe4f0}.lk-bar button.on{background:#fff;border-color:var(--lk-a);color:var(--lk-a)}.lk-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.lk-bar select{width:auto;min-height:30px;height:30px;padding:0 4px;font-size:12px;border:1px solid #b9c3d1;border-radius:4px;background:#fff;color:#1e2a44}.lk-sep{width:1px;height:20px;background:#c3ccd8;margin:0 3px}.lk-wrap{position:relative;border:1px solid #c9d0da;border-radius:0 0 6px 6px;overflow:hidden;background:#fff}.lk-cv{display:block;width:100%;outline-offset:-2px;touch-action:pan-y}.lk-tip{position:absolute;display:none;pointer-events:none;background:#14171c;color:#fff;font:13px Arial,sans-serif;padding:4px 8px;border-radius:5px;white-space:pre;z-index:3}.lk-rb{position:absolute;display:none;pointer-events:none;border:1.5px dashed #e0115f}.lk-msg{font-size:13px;opacity:.8;margin:4px 0;min-height:1em}.lk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.lk-r label{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0}.lk-r select,.lk-r input{width:auto}.lk-b{min-height:38px;padding:0 13px;border:1px solid #b9c3d1;border-radius:8px;background:#fff;color:#1e2a44;font-weight:600;cursor:pointer}.lk-b.pri{background:var(--lk-a);border-color:var(--lk-a);color:#fff}.lk-b:disabled{opacity:.5}.lk-tb td{font-size:13px;padding:3px 6px}.lk-pn{position:fixed;right:14px;bottom:14px;z-index:9999;width:min(360px,calc(100vw - 28px));max-height:78vh;overflow:auto;background:#fff;color:#14171c;border:1px solid #aab4c2;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.28);font:14px/1.4 Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}.lk-pn header{all:unset;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#1e2a44;color:#fff;padding:7px 12px;cursor:move;z-index:1}.lk-pn header button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-height:30px;padding:0 6px}.lk-pn details{margin:0;padding:4px 12px;border-bottom:1px solid #e3e6ea}.lk-pn summary{cursor:pointer;font-weight:700;padding:4px 0}.lk-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:4px 0 8px}.lk-pn label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#4d535c;margin:0}.lk-pn *{box-sizing:border-box}.lk-pn input,.lk-pn select,.lk-pn textarea{width:100%;min-height:32px;padding:4px 6px;border:1px solid #c3ccd8;border-radius:5px;background:#fff;color:#14171c;font-size:14px}.lk-pn input[type=checkbox]{width:18px;min-height:18px}.lk-pn .lk-g>button{min-height:34px;border:1px solid #b9c3d1;border-radius:6px;background:#f4f6f9;color:#14171c;cursor:pointer}.lk-full{grid-column:1/-1}.lk-gk{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.lk-gk button{width:24px;height:24px;min-height:24px;padding:0;border:1px solid #d5dbe4;border-radius:4px;background:#fafbfc;color:#14171c;cursor:pointer;font:14px "Times New Roman",serif}';
-function init(o) { A = Object.assign(A, o); if (o.name) { A.name0 = o.name; A.name = () => A.nm || A.name0() || 'data'; } document.head.append(h('style', { html: CSS })); if (o.compute) UI.cp = o.compute; document.addEventListener('change', e => { if (!e.target.closest('.lk-pn')) touch(); }, true); }
+const cpMode = () => ({ auto: L('自動', 'automatic'), one: L('單執行緒', '1 thread'), multi: L('多核心', 'multi-core') })[CP.mode] || CP.mode;
+function cpHead() { // button in the page header with a panel, so that the choice is visible on every tab
+  const H = UI.cpAt && document.querySelector(UI.cpAt); if (!H) return; if (!UI.cpb || !UI.cpb.isConnected) { if (UI.cpp) UI.cpp.remove(); const b = UI.cpb = h('button', { type: 'button', class: 'lk-cpb', 'data-no-i18n': '', translate: 'no' }), p = UI.cpp = h('div', { class: 'lk-cpp lk', 'data-no-i18n': '', translate: 'no' }, UI.cpq = h('div', {}), UI.cpn = h('p', {})); p.hidden = true; H.append(b); document.body.append(p);
+    b.onclick = () => { p.hidden = !p.hidden; if (p.hidden) return; compUI(); const r = b.getBoundingClientRect(), w = Math.min(430, innerWidth - 16); p.style.width = w + 'px'; p.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px'; p.style.top = Math.min(r.bottom + 6, innerHeight - 60) + 'px'; };
+    document.addEventListener('pointerdown', e => { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) p.hidden = true; }, true); }
+  UI.cpb.textContent = '⚙ ' + L('運算方式：', 'Computing: ') + cpMode() + (CP.now ? ` · ${CP.now.k}/${CP.hw}` : ''); UI.cpb.title = L(`偵測到 ${CP.hw} 個邏輯核心`, `${CP.hw} logical cores`) + (CP.now ? L(`；上次使用 ${CP.now.k} 執行緒`, `; last run used ${CP.now.k} thread(s)`) : ''); UI.cpn.textContent = UI.cpNote ? L(...UI.cpNote) : ''; }
+function compUI() { cpHead(); for (const E of [UI.cp && document.getElementById(UI.cp), UI.cpq]) if (E) compBox(E); }
+function compBox(E) { E.classList.add('lk'); const m = h('span', { class: 'lk-msg' }), n = CP.now; m.textContent = L(`偵測到 ${CP.hw} 個邏輯核心`, `${CP.hw} logical cores`) + (n ? L(`；上次使用 ${n.k} 執行緒`, `; last run used ${n.k} thread(s)`) + (n.sp > 1.05 ? L(`，約 ${n.sp.toFixed(1)} 倍速`, `, about ${n.sp.toFixed(1)}×`) : '') : '') + (CP.ok ? '' : L('；瀏覽器不允許背景執行緒', '; background threads are blocked')); const s = h('select', { onchange: e => { CP.mode = e.target.value; try { localStorage.setItem('lk_cp', CP.mode); } catch { } compUI(); } }, [['auto', L('自動（選最快）', 'Automatic (fastest)')], ['one', L('單執行緒', 'Single thread')], ['multi', L('多核心', 'Multi-core')]].map(([v, t]) => h('option', { value: v, selected: v === CP.mode }, t))); E.replaceChildren(h('div', { class: 'lk-r' }, h('label', {}, L('運算方式 ', 'Computing '), s), h('button', { type: 'button', class: 'lk-b', onclick: async e => { m.textContent = L('測速中…', 'Testing…'); e.target.disabled = true; try { const t = await speed(); if (t) { m.textContent = t; e.target.disabled = false; } } catch (x) { m.textContent = x.message; e.target.disabled = false; } } }, L('重新測速', 'Speed test')), m), CP.log ? h('table', { class: 'lk-tb' }, Object.keys(CP.log).map(k => h('tr', {}, h('td', {}, L(`${k} 執行緒`, `${k} thread(s)`)), h('td', {}, (CP.log[k] / CP.log[1]).toFixed(2) + '×'), h('td', { style: 'width:50%' }, h('div', { style: `height:8px;border-radius:4px;background:var(--lk-a);width:${100 * CP.log[k] / Math.max(...Object.values(CP.log))}%` }))))) : ''); }
+const CSS = '.lk-cpb{width:auto;flex:none;min-height:30px;padding:4px 10px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;font:600 13px Arial,"Microsoft JhengHei",sans-serif;white-space:nowrap;cursor:pointer}.lk-cpp{position:fixed;z-index:9999;box-sizing:border-box;padding:10px 12px;border:1px solid #9fb0c8;border-radius:9px;background:#fff;color:#14171c;box-shadow:0 8px 28px rgba(0,0,0,.35);font:14px Arial,"Microsoft JhengHei",sans-serif;text-align:left}.lk-cpp[hidden]{display:none}.lk-cpp p{margin:6px 0 0;font-size:13px;color:#3c4656}.lk-cpp select{width:auto;color:#14171c;background:#fff}.lk-cpp label,.lk-cpp .lk-msg{color:#14171c}.lk{--lk-a:#2a78d6}.lk-bar{display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:3px;border:1px solid #c9d0da;border-bottom:0;background:#eef1f6;border-radius:6px 6px 0 0}.lk-bar button{width:30px;height:30px;min-height:30px;padding:0;border:1px solid transparent;border-radius:4px;background:none;color:#1e2a44;cursor:pointer;display:grid;place-items:center;font:600 11px Arial,sans-serif}.lk-bar button.lk-t{width:auto;padding:0 7px;border-color:#b9c3d1;background:#fff}.lk-bar button:hover{background:#dbe4f0}.lk-bar button.on{background:#fff;border-color:var(--lk-a);color:var(--lk-a)}.lk-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.lk-bar select{width:auto;min-height:30px;height:30px;padding:0 4px;font-size:12px;border:1px solid #b9c3d1;border-radius:4px;background:#fff;color:#1e2a44}.lk-sep{width:1px;height:20px;background:#c3ccd8;margin:0 3px}.lk-wrap{position:relative;border:1px solid #c9d0da;border-radius:0 0 6px 6px;overflow:hidden;background:#fff}.lk-cv{display:block;width:100%;outline-offset:-2px;touch-action:pan-y}.lk-tip{position:absolute;display:none;pointer-events:none;background:#14171c;color:#fff;font:13px Arial,sans-serif;padding:4px 8px;border-radius:5px;white-space:pre;z-index:3}.lk-rb{position:absolute;display:none;pointer-events:none;border:1.5px dashed #e0115f}.lk-msg{font-size:13px;opacity:.8;margin:4px 0;min-height:1em}.lk-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.lk-r label{display:inline-flex;align-items:center;gap:6px;width:auto;margin:0}.lk-r select,.lk-r input{width:auto}.lk-b{min-height:38px;padding:0 13px;border:1px solid #b9c3d1;border-radius:8px;background:#fff;color:#1e2a44;font-weight:600;cursor:pointer}.lk-b.pri{background:var(--lk-a);border-color:var(--lk-a);color:#fff}.lk-b:disabled{opacity:.5}.lk-tb td{font-size:13px;padding:3px 6px}.lk-pn{position:absolute;z-index:50;text-align:left;overflow:auto;background:#fff;color:#14171c;border:1px solid #aab4c2;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.28);font:14px/1.4 Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}.lk-pn header{all:unset;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#1e2a44;color:#fff;padding:7px 12px;cursor:move;z-index:1}.lk-pn header{gap:8px}.lk-pn header b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk-pn header button{width:auto;flex:none;background:#fff;border:0;border-radius:6px;color:#b3261e;font:700 14px Arial,"Microsoft JhengHei",sans-serif;white-space:nowrap;cursor:pointer;min-height:30px;padding:0 10px}.lk-pn header button:hover{background:#b3261e;color:#fff}.lk-pn details{margin:0;padding:4px 12px;border-bottom:1px solid #e3e6ea}.lk-pn summary{cursor:pointer;font-weight:700;padding:4px 0}.lk-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:4px 0 8px}.lk-pn label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#4d535c;margin:0}.lk-pn *{box-sizing:border-box}.lk-pn input,.lk-pn select,.lk-pn textarea{width:100%;min-height:32px;padding:4px 6px;border:1px solid #c3ccd8;border-radius:5px;background:#fff;color:#14171c;font-size:14px}.lk-pn input[type=checkbox]{width:18px;min-height:18px}.lk-pn .lk-g>button{min-height:34px;border:1px solid #b9c3d1;border-radius:6px;background:#f4f6f9;color:#14171c;cursor:pointer}.lk-full{grid-column:1/-1}.lk-gk{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.lk-gk button{width:24px;height:24px;min-height:24px;padding:0;border:1px solid #d5dbe4;border-radius:4px;background:#fafbfc;color:#14171c;cursor:pointer;font:14px "Times New Roman",serif}';
+function init(o) { A = Object.assign(A, o); if (o.name) { A.name0 = o.name; A.name = () => A.nm || A.name0() || 'data'; } document.head.append(h('style', { html: CSS })); if (o.compute) UI.cp = o.compute; if (o.cpAt) { UI.cpAt = o.cpAt; UI.cpNote = o.cpNote; setTimeout(compUI, 0); } document.addEventListener('change', e => { if (!e.target.closest('.lk-pn')) touch(); }, true); }
 async function restore() { if (A.noAuto || !opt.on) return false; try { const j = await idb(s => s.get('auto')); if (j) { await load(j); return true; } } catch { } return false; }
 return { init, mount, ui, Plot, plots, panel, save, pjName, zip, xlsx, docx, pptx, pdf, csvBlob, pngBlob, project, load, restore, autosave, touch, compute: run, speed, cmap, clean, h, esc, S0, PG, PAL, CP, compUI };
 })();
@@ -1672,7 +1681,8 @@ function renderExplorer(){const el=$('#expTree');if(!el)return;el.innerHTML='';c
 
 /* ---------- plot details (object panel) tree & placement ---------- */
 let _pdPos=null;
-function placeObj(reset){const p=$('#objPanel'),st=$('#stage');if(!p||!st)return;if(isCmp()){p.style.left='';p.style.top='';return;}const W=st.clientWidth,H=st.clientHeight,w=p.offsetWidth||760,hh=p.offsetHeight||520;
+function placeObj(reset){const p=$('#objPanel'),st=$('#stage');if(!p||!st)return;
+  if(reset||isCmp()){const f=$('#gBox').getBoundingClientRect(),q=st.getBoundingClientRect();if(f.width>60&&f.height>60){ /* middle of the graph window */ const c=isCmp(),set=(k,v)=>p.style.setProperty(k,v,'important'),W=c?q.width:Math.min(820,q.width-20),H=Math.min(c?Math.max(340,Math.min(560,f.height)):560,q.height-20);set('width',W+'px');set('height',H+'px');set('left',Math.max(0,Math.min(q.width-W,f.left-q.left+(f.width-W)/2))+'px');set('top',Math.max(0,Math.min(q.height-H,f.top-q.top+(f.height-H)/2))+'px');set('bottom','auto');_pdPos={x:parseFloat(p.style.left),y:parseFloat(p.style.top)};return;}}if(isCmp()){p.style.left='';p.style.top='';return;}const W=st.clientWidth,H=st.clientHeight,w=p.offsetWidth||760,hh=p.offsetHeight||520;
   if(reset||!_pdPos)_pdPos={x:Math.max(6,Math.round((W-w)/2)),y:Math.max(6,Math.round((H-hh)/2))};_pdPos.x=clamp(_pdPos.x,0,Math.max(0,W-w));_pdPos.y=clamp(_pdPos.y,0,Math.max(0,H-hh));p.style.left=_pdPos.x+'px';p.style.top=_pdPos.y+'px';}
 function renderObjTree(){const el=$('#objTree');if(!el)return;el.innerHTML='';const g=G();const tn=(key,icon,label,lv)=>{const n=h('div',{class:'tn lv'+(lv||0)+(ui.obj===key?' on':'')+(key?'':' fold'),title:label},h('span',{class:'ti'},icon),h('span',{class:'tl'},label));if(key)n.onclick=()=>openObj(key);return n;};
   el.append(tn(null,'🗎',g.name,0));
@@ -2019,6 +2029,174 @@ function parseGSAS(txt,base){const L=linesOf(txt);const out=[];const title=(L[0]
   if(!out.length)throw new Error('no BANK');return out;}
 
 /* ---- FullProf .prf (Rietveld output) ---- */
+const PICKLE = (() => {
+  const tuple = a => ({__t: a}), int = n => ({__i: n}), nd = (data, shape, dtype = 'f8') => ({__nd: data, shape: shape || [data.length], dtype});
+  /* ---------- 寫出 ---------- */
+  function dumps(obj) {
+    const chunks = []; let buf = new Uint8Array(1 << 16), n = 0;
+    const need = k => { if (n + k > buf.length) { const nb = new Uint8Array(Math.max(buf.length * 2, n + k + 1024)); nb.set(buf.subarray(0, n)); buf = nb; } };
+    const byte = b => { need(1); buf[n++] = b; }, bytes = arr => { need(arr.length); buf.set(arr, n); n += arr.length; };
+    const op = c => byte(c.charCodeAt(0)), enc = new TextEncoder();
+    const u32 = v => { need(4); new DataView(buf.buffer).setUint32(n, v, true); n += 4; };
+    const str = s => { const b = enc.encode(s); op('X'); u32(b.length); bytes(b); };
+    const glob = (m, nm) => { op('c'); bytes(enc.encode(m + '\n' + nm + '\n')); };
+    const bin = b => { if (b.length < 256) { op('C'); byte(b.length); } else { op('B'); u32(b.length); } bytes(b); };
+    const intv = v => { if (typeof v === 'bigint' || !(Math.abs(v) < 2 ** 31)) { let x = BigInt(v); const out = []; for (let k = 0; k < 9; k++) { out.push(Number(x & 255n)); x >>= 8n; } while (out.length > 1 && ((out[out.length - 1] === 0 && !(out[out.length - 2] & 128)) || (out[out.length - 1] === 255 && (out[out.length - 2] & 128)))) out.pop(); op('\x8a'); byte(out.length); bytes(out); }
+      else { op('J'); need(4); new DataView(buf.buffer).setInt32(n, v, true); n += 4; } };
+    const flt = v => { op('G'); need(8); new DataView(buf.buffer).setFloat64(n, v, false); n += 8; };
+    const dtype = (code) => { glob('numpy', 'dtype'); str(code); op('\x89'); op('\x88'); op('\x87'); op('R'); op('('); intv(3); str(code === 'f8' || code === 'i8' ? '<' : '|'); op('N'); op('N'); op('N'); intv(-1); intv(-1); intv(0); op('t'); op('b'); };
+    function w(o) {
+      if (o === null || o === undefined) { op('N'); return; }
+      if (o === true) { op('\x88'); return; } if (o === false) { op('\x89'); return; }
+      if (typeof o === 'bigint') { intv(o); return; }
+      if (typeof o === 'number') { flt(o); return; }
+      if (typeof o === 'string') { str(o); return; }
+      if (o.__i !== undefined) { intv(o.__i); return; }
+      if (o.__t) { if (!o.__t.length) { op(')'); return; } if (o.__t.length <= 3) { o.__t.forEach(w); op(['\x85', '\x86', '\x87'][o.__t.length - 1]); return; } op('('); o.__t.forEach(w); op('t'); return; }
+      if (o.__obj) { glob(o.__obj[0], o.__obj[1]); op(')'); op('\x81'); w(o.state); op('b'); return; }
+      if (o.__nd) { // numpy.core.multiarray._reconstruct(ndarray, (0,), b'b') + __setstate__
+        const code = o.dtype, src = o.__nd, len = src.length, raw = new Uint8Array(len * 8), dv = new DataView(raw.buffer);
+        for (let i = 0; i < len; i++) { if (code === 'i8') dv.setBigInt64(i * 8, BigInt(Math.round(src[i])), true); else dv.setFloat64(i * 8, src[i], true); }
+        glob('numpy.core.multiarray', '_reconstruct'); glob('numpy', 'ndarray'); intv(0); op('\x85'); bin(new Uint8Array([98])); op('\x87'); op('R');
+        op('('); intv(1); op('('); o.shape.forEach(intv); op('t'); dtype(code); op('\x89'); bin(raw); op('t'); op('b'); return; }
+      if (Array.isArray(o) || ArrayBuffer.isView(o)) { op(']'); if (o.length) { op('('); for (const v of o) w(v); op('e'); } return; }
+      if (typeof o === 'object') { op('}'); const ks = Object.keys(o); if (ks.length) { op('('); for (const k of ks) { str(k); w(o[k]); } op('u'); } return; }
+      throw new Error('pickle：無法寫出 ' + typeof o);
+    }
+    byte(0x80); byte(2); w(obj); op('.');
+    chunks.push(buf.slice(0, n)); return chunks[0];
+  }
+  /* ---------- 讀入（逐一回傳檔案中的多個 pickle） ---------- */
+  function loadsAll(u8) {
+    const out = []; let p = 0; const dec = new TextDecoder('utf-8'), dl = {decode(a) { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return s; }} /* true latin-1: TextDecoder('latin1') is windows-1252 and alters the bytes 80–9F of Python 2 pickles */, dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    const MARK = {mark: 1};
+    while (p < u8.length) {
+      const st = [], memo = new Map(); let done = false;
+      const popMark = () => { const k = st.lastIndexOf(MARK); const items = st.splice(k); items.shift(); return items; };
+      const line = () => { const e = u8.indexOf(10, p); const s = dl.decode(u8.subarray(p, e)); p = e + 1; return s; };
+      while (!done) {
+        const c = u8[p++];
+        switch (c) {
+          case 0x80: p++; break;                       // PROTO
+          case 0x95: p += 8; break;                    // FRAME
+          case 0x2e: done = true; break;              // STOP
+          case 0x28: st.push(MARK); break;            // MARK
+          case 0x7d: st.push(new Map()); break;       // EMPTY_DICT
+          case 0x5d: st.push([]); break;              // EMPTY_LIST
+          case 0x29: st.push({__t: []}); break;       // EMPTY_TUPLE
+          case 0x8f: st.push(new Set()); break;       // EMPTY_SET
+          case 0x85: st.push({__t: [st.pop()]}); break;
+          case 0x86: { const b = st.pop(), a = st.pop(); st.push({__t: [a, b]}); break; }
+          case 0x87: { const c3 = st.pop(), b = st.pop(), a = st.pop(); st.push({__t: [a, b, c3]}); break; }
+          case 0x74: st.push({__t: popMark()}); break; // TUPLE
+          case 0x6c: st.push(popMark()); break;        // LIST
+          case 0x64: { const it = popMark(), m = new Map(); for (let i = 0; i < it.length; i += 2) m.set(it[i], it[i + 1]); st.push(m); break; } // DICT
+          case 0x61: { const v = st.pop(); st[st.length - 1].push(v); break; } // APPEND
+          case 0x65: { const it = popMark(); st[st.length - 1].push(...it); break; } // APPENDS
+          case 0x73: { const v = st.pop(), k = st.pop(); st[st.length - 1].set(key(k), v); break; } // SETITEM
+          case 0x75: { const it = popMark(), d = st[st.length - 1]; for (let i = 0; i < it.length; i += 2) d.set(key(it[i]), it[i + 1]); break; } // SETITEMS
+          case 0x90: { const it = popMark(), s = st[st.length - 1]; it.forEach(v => s.add(v)); break; } // ADDITEMS
+          case 0x91: st.push(new Set(popMark())); break; // FROZENSET
+          case 0x4e: st.push(null); break;
+          case 0x88: st.push(true); break; case 0x89: st.push(false); break;
+          case 0x4b: st.push(u8[p++]); break;                                   // BININT1
+          case 0x4d: st.push(dv.getUint16(p, true)); p += 2; break;             // BININT2
+          case 0x4a: st.push(dv.getInt32(p, true)); p += 4; break;              // BININT
+          case 0x8a: { const k = u8[p++]; let x = 0n; for (let i = k - 1; i >= 0; i--) x = (x << 8n) | BigInt(u8[p + i]); if (k && (u8[p + k - 1] & 128)) x -= 1n << BigInt(8 * k); p += k; st.push(Number(x)); break; } // LONG1
+          case 0x8b: { const k = dv.getInt32(p, true); p += 4; let x = 0n; for (let i = k - 1; i >= 0; i--) x = (x << 8n) | BigInt(u8[p + i]); p += k; st.push(Number(x)); break; }
+          case 0x49: { const s = line(); st.push(s === '01' ? true : s === '00' ? false : +s); break; } // INT
+          case 0x4c: { st.push(+line().replace(/L$/, '')); break; }              // LONG
+          case 0x46: st.push(+line()); break;                                    // FLOAT
+          case 0x47: st.push(dv.getFloat64(p, false)); p += 8; break;            // BINFLOAT
+          case 0x58: { const k = dv.getUint32(p, true); p += 4; st.push(dec.decode(u8.subarray(p, p + k))); p += k; break; } // BINUNICODE
+          case 0x8c: { const k = u8[p++]; st.push(dec.decode(u8.subarray(p, p + k))); p += k; break; }                      // SHORT_BINUNICODE
+          case 0x8d: { const k = Number(dv.getBigUint64(p, true)); p += 8; st.push(dec.decode(u8.subarray(p, p + k))); p += k; break; }
+          case 0x56: st.push(line()); break;                                                                                 // UNICODE
+          case 0x54: { const k = dv.getUint32(p, true); p += 4; st.push(dl.decode(u8.subarray(p, p + k))); p += k; break; } // BINSTRING
+          case 0x55: { const k = u8[p++]; st.push(dl.decode(u8.subarray(p, p + k))); p += k; break; }                      // SHORT_BINSTRING
+          case 0x53: { st.push(line().replace(/^['"]|['"]$/g, '')); break; }                                                // STRING
+          case 0x42: { const k = dv.getUint32(p, true); p += 4; st.push(u8.slice(p, p + k)); p += k; break; }               // BINBYTES
+          case 0x43: { const k = u8[p++]; st.push(u8.slice(p, p + k)); p += k; break; }                                    // SHORT_BINBYTES
+          case 0x8e: { const k = Number(dv.getBigUint64(p, true)); p += 8; st.push(u8.slice(p, p + k)); p += k; break; }
+          case 0x96: { const k = Number(dv.getBigUint64(p, true)); p += 8; st.push(u8.slice(p, p + k)); p += k; break; } // BYTEARRAY8
+          case 0x63: { const m = line(), nm = line(); st.push({__g: m + '.' + nm}); break; }  // GLOBAL
+          case 0x93: { const nm = st.pop(), m = st.pop(); st.push({__g: m + '.' + nm}); break; } // STACK_GLOBAL
+          case 0x52: { const args = st.pop(), f = st.pop(); st.push(reduce(f, args)); break; } // REDUCE
+          case 0x81: { const args = st.pop(), cls = st.pop(); st.push(reduce(cls, args)); break; } // NEWOBJ
+          case 0x92: { const kw = st.pop(), args = st.pop(), cls = st.pop(); void kw; st.push(reduce(cls, args)); break; }
+          case 0x62: { const state = st.pop(); build(st[st.length - 1], state); break; } // BUILD
+          case 0x94: memo.set(memo.size, st[st.length - 1]); break;                       // MEMOIZE
+          case 0x71: memo.set(u8[p++], st[st.length - 1]); break;                          // BINPUT
+          case 0x72: memo.set(dv.getUint32(p, true), st[st.length - 1]); p += 4; break;    // LONG_BINPUT
+          case 0x70: memo.set(+line(), st[st.length - 1]); break;                          // PUT
+          case 0x68: st.push(memo.get(u8[p++])); break;                                    // BINGET
+          case 0x6a: st.push(memo.get(dv.getUint32(p, true))); p += 4; break;              // LONG_BINGET
+          case 0x67: st.push(memo.get(+line())); break;                                    // GET
+          default: throw new Error(`pickle：不支援的 opcode 0x${c.toString(16)}（位置 ${p - 1}）`);
+        }
+      }
+      out.push(conv(st.pop()));
+    }
+    return out;
+  }
+  const key = k => (k && k.__t) ? JSON.stringify(k.__t) : k;
+  function reduce(f, args) {
+    const g = f && f.__g, a = args && args.__t ? args.__t : [];
+    if (/multiarray\._reconstruct$/.test(g) || /numpy\.ma\.core\._mareconstruct$/.test(g)) return {__ndarr: true, shape: [], dtype: 'f8', data: null};
+    if (g === 'numpy.dtype') return {__dtype: a[0]};
+    if (/multiarray\.scalar$/.test(g)) { const dt = a[0] && a[0].__dtype, b = a[1]; return scalar(dt, b instanceof Uint8Array ? b : latin1(b)); }
+    if (g === '_codecs.encode') return latin1(a[0]);
+    if (g === 'builtins.set' || g === '__builtin__.set') return new Set(a[0] || []);
+    if (g === 'collections.OrderedDict') return new Map();
+    if (/copy_reg\._reconstructor|copyreg\._reconstructor/.test(g)) return {__obj: a[0] && a[0].__g, state: null};
+    return {__obj: g, args: a};
+  }
+  const latin1 = s => { if (s instanceof Uint8Array) return s; const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; };
+  function scalar(dt, b) { const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), t = String(dt || 'f8');
+    if (/f8|float64/.test(t)) return dv.getFloat64(0, true); if (/f4|float32/.test(t)) return dv.getFloat32(0, true); if (/i8|int64/.test(t)) return Number(dv.getBigInt64(0, true)); if (/i4|int32/.test(t)) return dv.getInt32(0, true); if (/b1|bool/.test(t)) return !!b[0]; return NaN; }
+  function build(obj, state) {
+    if (obj && obj.__dtype !== undefined) { if (state && state.__t) obj.endian = state.__t[1]; return; }
+    if (obj && obj.__ndarr) { const s = state && state.__t ? state.__t : []; // ndarray: (ver, shape, dtype, isF, raw)；masked: (ver, shp, typ, isf, raw, msk, flv)
+      let sh = s[1], dt = s[2], raw = s[4]; if (sh && sh.__t) sh = sh.__t; obj.shape = sh || []; const code = dt && dt.__dtype ? dt.__dtype : 'f8'; obj.dtype = code;
+      const u = raw instanceof Uint8Array ? raw : Array.isArray(raw) ? null : latin1(raw || ''); if (Array.isArray(raw)) { obj.data = raw; return; }
+      const dv = new DataView(u.buffer, u.byteOffset, u.byteLength), nel = obj.shape.reduce((a, b) => a * b, 1), out = new Float64Array(nel);
+      const sz = /8$/.test(code) ? 8 : /4$/.test(code) ? 4 : /2$/.test(code) ? 2 : 1, le = !(dt && dt.endian === '>');
+      for (let i = 0; i < nel; i++) { const o = i * sz; if (o + sz > u.length) break; out[i] = /^[<>|=]?f/.test(code) ? (sz === 8 ? dv.getFloat64(o, le) : dv.getFloat32(o, le)) : /^[<>|=]?[iu]/.test(code) ? (sz === 8 ? Number(dv.getBigInt64(o, le)) : sz === 4 ? dv.getInt32(o, le) : sz === 2 ? dv.getInt16(o, le) : u[o]) : /b1|\?/.test(code) ? u[o] : NaN; }
+      obj.data = out; return; }
+    if (obj && obj.__obj !== undefined) obj.state = state;
+  }
+  /* Map → 一般物件；tuple → 陣列；ndarray → Float64Array（多維則巢狀陣列） */
+  function conv(v) {
+    if (v instanceof Map) { const o = {}; for (const [k, x] of v) o[String(k)] = conv(x); return o; }
+    if (Array.isArray(v)) return v.map(conv);
+    if (v && v.__t) return v.__t.map(conv);
+    if (v instanceof Set) return [...v].map(conv);
+    if (v && v.__ndarr) { const d = v.data || new Float64Array(0), sh = v.shape; if (sh.length <= 1) return d; if (sh.length === 2) return Array.from({length: sh[0]}, (_, i) => Array.from(d.subarray(i * sh[1], (i + 1) * sh[1]))); return d; }
+    if (v && v.__obj !== undefined) return {__obj: v.__obj, state: conv(v.state)};
+    return v;
+  }
+  return {dumps, loadsAll, tuple, int, nd};
+})();
+/* ---- GSAS-II .gpx (project: concatenated Python pickles, read without running any Python) ---- */
+async function parseGPX(buf,base){
+  const zh=LANG==='zh',H=[];for(const it of PICKLE.loadsAll(new Uint8Array(buf))){const [name,data]=it[0];if(/^PWDR /.test(name)&&data&&data[1]&&data[1][0]&&data[1][0].length)H.push({name:name.slice(5),a:data[1],s:Object.fromEntries(it.slice(1).map(q=>[q[0],q[1]]))});}
+  if(!H.length)throw new Error(zh?'GPX 中沒有粉末數據（PWDR）':'no powder histogram (PWDR) in the GPX file');let pick=[0];
+  if(H.length>1&&!/LabWeb-CLI/.test(navigator.userAgent))pick=await new Promise(res=>{const s=h('select',{multiple:true,size:Math.min(14,H.length),style:'width:100%'});H.forEach((q,k)=>{const T=q.s['Sample Parameters']&&+q.s['Sample Parameters'].Temperature,o=h('option',{value:k},(T&&T!==300?T+' K  ':'')+q.name);if(!k)o.selected=true;s.append(o);});let done=false;
+    modal(zh?`GSAS-II 專案：${H.length} 組粉末數據`:`GSAS-II project: ${H.length} powder histograms`,h('div',null,h('p',{class:'hint'},zh?'選擇要匯入的數據（可多選，每組一本活頁簿）':'Choose the histograms to import (several allowed; one book each)'),s),[{label:t('cancel'),fn:()=>{done=true;res([]);}},{label:zh?'匯入':'Import',pri:true,fn:()=>{const v=[...s.selectedOptions].map(o=>+o.value);if(!v.length)return false;done=true;res(v);}}]);
+    const ob=setInterval(()=>{if(!s.isConnected){clearInterval(ob);if(!done)res([]);}},300);});
+  const out=[];for(const k of pick){const q=H[k],A=q.a,n=A[0].length,lim=q.s.Limits&&q.s.Limits[1]||[-Infinity,Infinity],has=A[3]&&Array.prototype.some.call(A[3],v=>v!==0),x=Array.from(A[0],Number),c=j=>x.map((v,m)=>has&&v>=+lim[0]&&v<=+lim[1]?+A[j][m]:NaN),nm=(pick.length>1||H.length>1?q.name.replace(/\.[A-Za-z]+$/,''):base).slice(0,60);
+    if(!has){out.push({name:nm,tb:withMeta(tthTb(x,Array.from(A[1],Number),Array.from(A[2],w=>w>0?1/Math.sqrt(w):NaN)),{fmt:'GSAS-II GPX'})});continue;}
+    const yo=Array.from(A[1],Number),yc=c(3);out.push({name:nm+' (Rietveld)',tb:withMeta(mkTb(['2\\theta','Y_{obs}','Y_{calc}','Y_{obs}-Y_{calc}','Background'],['deg','counts','counts','counts','counts'],[x,yo,yc,yo.map((v,m)=>v-yc[m]),c(4)]),{fmt:'GSAS-II GPX',prf:true})});
+    const B=[];for(const [ph,r] of Object.entries(q.s['Reflection Lists']||{})){let L=r&&r.RefList;if(!L)continue;const w=L.shape?L.shape[1]:L[0]&&L[0].length,flat=L.shape?Array.from(L):[].concat(...Array.from(L,z=>Array.from(z))),sup=r.Super?1:0;if(w)for(let m=0;m+w<=flat.length;m+=w)if(flat[m+5+sup]>=+lim[0]&&flat[m+5+sup]<=+lim[1])B.push([flat[m+5+sup],[0,1,2].map(z=>flat[m+z]).join(' ')]);}
+    if(B.length)out.push({name:nm+' (Bragg)',tb:withMeta(mkTb(['2\\theta','Tick','hkl'],['deg','',''],[B.map(z=>z[0]),B.map(()=>0),B.map(z=>z[1])]),{fmt:'GSAS-II GPX Bragg',bragg:true})});}
+  return out;}
+/* ---- PDFgui / PDFgetX3 text: labels come from the "#L" line; .fgr = r, Gcalc, dr, dG, Gdiff ---- */
+function parsePDFgui(txt,base,ext){const L=linesOf(txt),k=L.findIndex(l=>/^\s*#\s*L\s+r\b/.test(l));if(k<0)return null;const D=L.slice(k+1).map(nums).filter(v=>v.length>1);if(D.length<3)return null;const c=i=>D.map(v=>v[i]===undefined?NaN:v[i]),r=c(0),n=D[0].length,u='\u00c5',g='\u00c5^{-2}';
+  if(n>=5||ext==='fgr'){const y=c(1),df=c(4);return[{name:base,tb:withMeta(mkTb(['r','G_{obs}','G_{calc}','G_{obs}-G_{calc}'],[u,g,g,g],[r,y.map((v,i)=>v+df[i]),y,df]),{fmt:'PDFgui fit (.fgr)'})}];}
+  return[{name:base,tb:withMeta(mkTb(['r','G(r)'],[u,g],[r,c(1)]),{fmt:'G(r)'})}];}
+/* ---- gnuplot blocks (e.g. Quantum ESPRESSO bands.dat.gnu): equal x values, blocks separated by blank lines -> one column per block ---- */
+function parseBlocks(txt,base){if(/[A-DF-Za-df-z,;\t#]/.test(txt.slice(0,4000)))return null;const B=txt.replace(/\r/g,'').split(/\n[ ]*\n+/).map(b=>b.split('\n').map(nums).filter(v=>v.length)).filter(b=>b.length);if(B.length<2||B[0].length<3||!B.every(b=>b.length===B[0].length&&b.every((v,i)=>v.length===2&&Math.abs(v[0]-B[0][i][0])<1e-6)))return null;
+  return[{name:base,tb:withMeta(mkTb(['x',...B.map((_,i)=>'Band '+(i+1))],['',...B.map(()=>'')],[B[0].map(v=>v[0]),...B.map(b=>b.map(v=>v[1]))]),{fmt:'gnuplot blocks'})}];}
 function parsePRF(txt,base){const L=linesOf(txt);const hi=L.findIndex(l=>/Yobs/i.test(l)&&/Ycal/i.test(l));if(hi<0)throw new Error('no PRF header');
   const hdr=L[hi].split(/\t+|\s{2,}/).map(s=>s.trim()).filter(Boolean);
   const cols=[[],[],[],[],[]];const bragg=[];const lam=nums(L[1]||'');
@@ -2047,11 +2225,12 @@ function stripBlockComments(txt){return txt.replace(/\/\*[\s\S]*?\*\//g,'');}
 async function parseSpecialFile(f){const ext=f.name.split('.').pop().toLowerCase();const base=f.name.replace(/\.[^.]+$/,'');
   if(ext==='brml')return parseBRML(await f.arrayBuffer(),base);
   if(ext==='rasx')return parseRASX(await f.arrayBuffer(),base);
-  if(ext==='gpx')throw new Error(t('gpxNote'));
+  if(ext==='gpx')return parseGPX(await f.arrayBuffer(),base);
   // binary formats we cannot decode: give a clear message
   const head=new Uint8Array(await f.slice(0,8).arrayBuffer());const sig=String.fromCharCode(...head);
   if(/^RAW(1\.01|4\.00|_1|  )/.test(sig)||/^RAW\d/.test(sig))throw new Error(t('rawBinNote'));
   let txt=await f.text();
+  { const q=parsePDFgui(txt,base,ext)||parseBlocks(txt,base); if(q)return q; }
   if(/\u0000/.test(txt.slice(0,2000)))throw new Error(t('rawBinNote'));
   if(ext==='xrdml'||/<xrdMeasurements/.test(txt.slice(0,2000)))return parseXRDML(txt,base);
   if(/^\*RAS_DATA_START|^\*RAS_HEADER_START/m.test(txt.slice(0,5000)))return parseRAS(txt,base);
@@ -2157,7 +2336,7 @@ function exportDataDialog(){commitEdit();const books=S.books.filter(b=>b.cols.so
 
 function prfGraph(made){const pb=made.find(b=>b.prf);const bb=made.find(b=>b.bragg);if(!pb)return;const g=defGraph(pb.name.replace(' (Rietveld)',''));const X=pb.cols[0].id;
   const yo=pb.cols[1].data.filter(isNum),df=pb.cols[3].data.filter(isNum);const ymin=Math.min(...yo),ymax=Math.max(...yo);const rng=(ymax-ymin)||1;
-  const po=mkPlot(g,pb.id,X,pb.cols[1].id,'','scatter');Object.assign(po,{color:'#E60000',sym:'ci',fill:false,size:5,name:'Y_{obs}'});
+  const po=mkPlot(g,pb.id,X,pb.cols[1].id,'','scatter');Object.assign(po,{color:'#E60000',sym:'ci',fill:false,size:yo.length>5000?2.5:5,name:'Y_{obs}'});
   const pc=mkPlot(g,pb.id,X,pb.cols[2].id,'','line');Object.assign(pc,{color:'#000000',lw:1.4,name:'Y_{calc}'});
   const pbk=mkPlot(g,pb.id,X,pb.cols[4].id,'','line');Object.assign(pbk,{color:'#00A000',lw:1,dash:'dash',name:'Background',legend:true});
   const dOff=ymin-Math.max(...df)-rng*.08;const pd=mkPlot(g,pb.id,X,pb.cols[3].id,'','line');Object.assign(pd,{color:'#0000FF',lw:1.2,name:'Y_{obs}-Y_{calc}',yoff:dOff});
@@ -2200,9 +2379,9 @@ async function importFiles(files0){if(!files0||!files0.length)return;let first=n
       if(['opju','ogwu','oggu','ogmu'].includes(ext)){oriUnicodeHint(f.name);continue;}
       if(ext==='json'||ext==='plotlab'){loadProject(await f.text());continue;}
       if(['xlsx','xls','ods'].includes(ext)){toast(t('loadingXlsx'));const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array'});for(const sn of wb.SheetNames){const rows=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,blankrows:false});if(!rows.length)continue;const txt=rows.map(r=>Array.from(r,v=>v==null?'':String(v)).join('\t')).join('\n');const b=bookFromTable(f.name.replace(/\.[^.]+$/,'')+(wb.SheetNames.length>1?'-'+sn:''),parseTable(txt));addImportedBook(b);newIds.push(b.id);first=first||b;cnt++;}continue;}
-      const sp=await parseSpecialFile(f);
+      const sp=await parseSpecialFile(f);if(sp&&!sp.length)continue;
       if(sp&&sp.length){const made=[];for(const it of sp){const b=bookFromTable(it.name,it.tb);if(it.tb.meta){b.meta=it.tb.meta;if(it.tb.meta.prf)b.prf=true;if(it.tb.meta.bragg)b.bragg=true;}addImportedBook(b);newIds.push(b.id);made.push(b);first=first||b;cnt++;}
-        nFiles++;if(made.some(b=>b.prf)){prfGraph(made);first=null;}
+        nFiles++;if(made.some(b=>b.prf)){made.forEach((b,i)=>{if(b.prf)prfGraph([b,made[i+1]].filter(Boolean));});first=null;}
         toast(`${t('imported')} ${f.name}: ${made.length>1?made.length+' '+t('books')+' · ':''}${nRows(made[0])} ${t('rows')}${made[0].meta&&made[0].meta.fmt?' · '+made[0].meta.fmt:''}`,3500);continue;}
       const txt=await f.text();const tb=xyeRoles(parseTable(txt),ext);const b=bookFromTable(f.name.replace(/\.[^.]+$/,''),tb);addImportedBook(b);newIds.push(b.id);first=first||b;cnt++;
       toast(`${t('imported')} ${f.name}: ${nRows(b)} ${t('rows')} × ${b.cols.length} ${t('cols')}`,3000);
@@ -2573,14 +2752,14 @@ function renderPanelsLight(){refreshAxesFields();}
 
 /* ================= object property panel ================= */
 const FRAMES=()=>[['none',t('frNone')],['box',t('frBox')],['shadow',t('frShadow')],['round',t('frRound')]];
-function openObj(k){if(!k)return;if(k.startsWith('pg-')){const q=graphById(k.slice(3));if(q){S.ag=S.graphs.indexOf(q);ui.selPlot=0;ui.an.plot=0;renderAll();}return;}const was=document.body.classList.contains('obj');ui.obj=k;document.body.classList.add('obj');renderObj();if(!was)placeObj(true);renderGraph();}
+function openObj(k){if(!k)return;if(k.startsWith('pg-')){const q=graphById(k.slice(3));if(q){S.ag=S.graphs.indexOf(q);ui.selPlot=0;ui.an.plot=0;renderAll();}return;}const was=document.body.classList.contains('obj');ui.obj=k;document.body.classList.add('obj');renderObj();renderGraph();if(!was||isCmp())placeObj(true);}
 function closeObj(){ui.obj=null;document.body.classList.remove('obj');renderGraph();}
-$('#objClose').addEventListener('click',closeObj);
+$('#objClose').addEventListener('click',closeObj);const objCloseText=()=>{$('#objClose').textContent=LANG==='zh'?'✕ 關閉視窗':'✕ Close';};
 function objAfter(){renderGraph();renderPlots();renderAxes();autosave();}
 function insBar(inp){const ins=[['x²','^{2}'],['x₂','_{2}'],['α','\\alpha'],['β','\\beta'],['θ','\\theta'],['λ','\\lambda'],['μ','\\mu'],['χ','\\chi'],['σ','\\sigma'],['Δ','\\Delta'],['Å','\\AA'],['°','°'],['±','±'],['⁻¹','^{-1}'],['·','·']];
   return h('div',{class:'ins'},h('span',{class:'hint',style:'align-self:center'},t('insert')),ins.map(([l,v])=>h('button',{type:'button',onclick:()=>{const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+v+inp.value.slice(b);const c=a+v.length-(v.endsWith('}')&&v.length<=4?0:0);inp.focus();try{inp.setSelectionRange(c,c);}catch(e){}inp.dispatchEvent(new Event('change'));}},l)));}
 function tlFields(key,after){const K=tlOf(G()[key]);return[fld(t('font'),bindSel(K,'font',[['',t('fontDefault')],...FONTS],after)),fld(t('sizeDef'),bindNum(K,'fs',{min:0,max:48},after)),fld(t('color'),bindCol(K,'color',after)),bindChk(K,'b',t('bold'),after),bindChk(K,'i',t('italic'),after)];}
-function renderObj(){const body=$('#objBody');if(!ui.obj){document.body.classList.remove('obj');return;}renderObjTree();const st=body.scrollTop;body.innerHTML='';const g=G();const k=ui.obj;
+function renderObj(){objCloseText();const body=$('#objBody');if(!ui.obj){document.body.classList.remove('obj');return;}renderObjTree();const st=body.scrollTop;body.innerHTML='';const g=G();const k=ui.obj;
   const AX={x:t('xaxis'),y:t('yleft'),y2:t('yright')};const sec=(title,...kids)=>h('div',{class:'sec'},title?h('h3',null,title):null,...kids);
   if((k==='ax-y2'||k==='ti-y2')&&!g.plots.some(p=>p.vis&&p.axis==='right')){closeObj();return;}
   if(k.startsWith('ax-')){const key=k.slice(3);$('#objTitle').textContent=AX[key];
@@ -3443,6 +3622,12 @@ function plotLike(src,g,b){const yc0=colById(bookById(src.book),src.y);let yi=b.
   let xi=-1;for(let k=yi-1;k>=0;k--)if(b.cols[k].role==='X'){xi=k;break;}if(xi<0)xi=b.cols.findIndex(c=>c.role==='X');const nx=b.cols[yi+1];
   const p=JSON.parse(JSON.stringify(src));Object.assign(p,{id:nid(),book:b.id,x:xi>=0?b.cols[xi].id:'__row',y:b.cols[yi].id,e:src.e&&nx&&nx.role==='E'?nx.id:'',name:'',yoff:0,vis:true});delete p.offOf;return p;}
 function seqBar(txt,onCancel){let b=document.getElementById('seqBar');if(!txt){if(b)b.remove();return;}if(!b){b=h('div',{id:'seqBar'},h('span',{id:'seqTxt'}),h('button',{class:'btn sm danger',onclick:onCancel},t('cancel')));$('#stage').appendChild(b);}$('#seqTxt').textContent=txt;}
+/* sequential fits in which every data set starts from the same values: one task each, shared over the cores */
+globalThis.plTask=(a,sh)=>{try{return{res:lmFit(sh.f||modelSpec().f,a.X,a.Y,a.W,a.p0,sh.fixed)};}catch(e){return{err:e.message};}};
+let PLSRC=null;
+function plShare(tasks,A,fixed){if(!PLSRC){const q=[...document.scripts].map(s=>s.textContent).find(s=>s.includes('function* lmCore(')&&s.includes('function solve(A,b)'));
+    PLSRC='const ui={an:{}},t=k=>k,isNum=v=>typeof v==="number"&&isFinite(v);const clamp='+clamp.toString()+';'+randn.toString()+'\nconst MATHNAMES='+JSON.stringify(MATHNAMES)+',FLIB='+JSON.stringify(FLIB)+',FLIB_JS='+JSON.stringify(FLIB_JS)+';'+compileExpr.toString()+'\n'+q.slice(q.indexOf('function solve(A,b)'),q.indexOf('function fitRange(){'))+'\ncurPicks=()=>ui.an;self.plTask=(a,sh)=>{try{Object.assign(ui.an,sh.A);return{res:lmFit(modelSpec().f,a.X,a.Y,a.W,a.p0,sh.fixed)};}catch(e){return{err:e.message};}};';}
+  return LabKit.compute(PLSRC,'plTask',tasks,{A,fixed});}
 async function runSeq(){const A=ui.an,Q=ui.seq;const g0=G();const src=g0.plots[A.plot];if(!src){toast(t('needPlot'));return;}
   let spec;try{spec=modelSpec();}catch(e){toast(e.message);return;}const[lo,hi]=fitRange();
   let targets=seqCandidates().filter(b=>Q.sel.has(b.id));let resetAt=-1;if(targets.length&&targets.every(b=>isNum(b.param))){const p0=bookParam(bookById(src.book));
@@ -3452,13 +3637,16 @@ async function runSeq(){const A=ui.an,Q=ui.seq;const g0=G();const src=g0.plots[A
   const gid=nid();base.seq=gid;const fixed=base.fixed.slice();const useW=base.w;const bfi=spec.bgFixIdx||[];
   let prev=base.vals.slice();let cancel=false;const done=[{b:bookById(src.book),p:src,g:g0,e:base}];const fails=[];
   if(isCmp()&&ui.mv!=='graph'){ui.mv='graph';applyLayout();renderTop();}
+  const startOf=(sd,p0)=>{if(bfi.length&&A.bgpts&&A.bgpts.length){const[xs0,ys0]=sortXY(sd.X,sd.Y);const ax=A.bgpts.map(q=>q.x);const ay=ax.map(x=>interp1(xs0,ys0,x));const c=polyLS(ax,ay,Math.min(bfi.length-1,ax.length-1));bfi.forEach((k,j)=>p0[k]=c[j]||0);}return p0;};
+  let pre={};if(!Q.chain&&LabKit.CP.mode!=='one'&&LabKit.CP.ok&&targets.length>1&&!(A.model==='custom'&&/rand/.test(A.custom)))try{const ids=[],tasks=[];targets.forEach((b,i)=>{const loc=graphOfBook(b.id),p=loc?loc.p:plotLike(src,g0,b);if(!p)return;const sd=dataFor(p,lo,hi);if(sd.X.length<spec.p.filter((_,k)=>!fixed[k]).length+1)return;tasks.push({X:sd.X,Y:sd.Y,W:sd.E.map(e=>useW?(isNum(e)&&e!==0?1/(e*e):0):1),p0:startOf(sd,base.vals.slice())});ids.push(i);});
+    if(tasks.length>1){progShow(t('seqTitleM'),.02);await sleep(16);(await plShare(tasks,{model:A.model,npk:A.npk,bgOn:A.bgOn,bgOrd:A.bgOrd,order:A.order,custom:A.custom,cpars:A.cpars,bgpts:[],picks:[],pinit:{}},fixed)).forEach((r,k)=>pre[ids[k]]=r);}}catch(e){console.warn(e);pre={};}
   for(let i=0;i<targets.length&&!cancel;i++){const b=targets[i];seqBar(`${t('seqProg')} ${i+1}/${targets.length}：${b.name}`,()=>{cancel=true;});progShow(`${t('seqTitleM')} ${i+1}/${targets.length} · ${b.name}`,i/targets.length);if(_prog.cancel)cancel=true;
     let loc=graphOfBook(b.id);if(!loc){const g=cloneFormat(g0,b.name);const p=plotLike(src,g,b);if(!p){fails.push(b.name);continue;}g.plots.push(p);S.graphs.push(g);loc={g,p};}
     S.ag=S.graphs.indexOf(loc.g);renderAll();await sleep(16);
     if(i===resetAt&&i>0)prev=base.vals.slice();
     try{const sd=dataFor(loc.p,lo,hi);const p0=(Q.chain?prev:base.vals).slice();
       if(bfi.length&&A.bgpts&&A.bgpts.length){const[xs0,ys0]=sortXY(sd.X,sd.Y);const ax=A.bgpts.map(q=>q.x);const ay=ax.map(x=>interp1(xs0,ys0,x));const c=polyLS(ax,ay,Math.min(bfi.length-1,ax.length-1));bfi.forEach((k,j)=>p0[k]=c[j]||0);}
-      const res=fitApply(loc.g,sd,spec,p0,fixed,useW,{seq:gid});prev=res.r.p.slice();done.push({b,p:loc.p,g:loc.g,e:res.entry});}
+      if(pre[i]&&pre[i].err)throw new Error(pre[i].err);const res=fitApply(loc.g,sd,spec,p0,fixed,useW,{seq:gid,res:pre[i]&&pre[i].res});prev=res.r.p.slice();done.push({b,p:loc.p,g:loc.g,e:res.entry});}
     catch(err){fails.push(b.name+' ('+err.message+')');}
     renderGraph();renderPlots();await sleep(30);}
   seqBar(null);progEnd(!cancel);
@@ -3629,7 +3817,7 @@ async function kitReport(l){const GS=S.graphs.filter(g=>g.kind||g.plots.some(p=>
   for(const g of GS.slice(0,40)){B.push({h:g.name},{fig:await graphCanvas(g,3),cap:g.kind?g.name:g.plots.filter(p=>p.vis&&p.legend!==false).map(plotNamePlain).join(E('、','; '))});}
   const last={};(S.fitLog||[]).forEach(e=>last[e.plotId+'|'+e.model]=e);const FL=Object.values(last);if(FL.length){B.push({h:E('擬合結果','Fit results')});for(const e of FL.slice(0,60))B.push({table:[[E('參數','Parameter'),E('數值','Value'),E('標準誤差','Standard error')],...e.names.map((n,i)=>[n,N(e.vals[i]),e.fixed[i]?E('固定','fixed'):N(e.ses[i])]),...(e.der||[]).map(d=>[d[0],N(d[1]),N(d[2])]),['χ²ᵣ / R²',N(e.stats.rchi)+' / '+N(e.stats.r2),'N = '+e.stats.n]],cap:e.mname+' — '+e.data+(e.book?' ['+e.book+']':'')});}
   return B;}
-S=blankProject();LabKit.init({app:'PlotLab',ver:'2.0',lang:()=>LANG,name:projName,getState:()=>JSON.parse(snap()),setState:o=>{const p=revive(JSON.stringify(o));if(!p||!p.books||!p.graphs)throw new Error(t('projBad'));S=p;ui.selCols.clear();ui.anRes=null;fixIdx();renderAll();},report:kitReport});LabKit.mount(KBOX);
+S=blankProject();LabKit.init({cpAt:'div:has(>#langBox)',cpNote:['多核心用於「各組從相同初值開始」的序列擬合；單條曲線只要幾毫秒，使用單執行緒。不使用 GPU。','Several cores are used for sequential fits in which every data set starts from the same values; a single curve takes milliseconds and uses one thread. No GPU.'],app:'PlotLab',ver:'2.2',lang:()=>LANG,name:projName,getState:()=>JSON.parse(snap()),setState:o=>{const p=revive(JSON.stringify(o));if(!p||!p.books||!p.graphs)throw new Error(t('projBad'));S=p;ui.selCols.clear();ui.anRes=null;fixIdx();renderAll();},report:kitReport});LabKit.mount(KBOX);
 (async function boot(){let prev=null;try{const s=localStorage.getItem('plotlab_v1');if(s){const P=revive(s);if(P&&P.books&&P.graphs&&P.books.length&&P.graphs.length&&(P.graphs.some(g=>g.plots.length)||P.books.some(b=>b.cols.some(c=>c.data.length))))prev=s;}}catch(e){}
   S=blankProject();renderAll();if(ui.tab==='data')ui.tab='plots';renderTop();window.__ev=c=>eval(c);
   if(await LabKit.restore())return;

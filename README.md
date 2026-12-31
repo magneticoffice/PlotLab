@@ -1,6 +1,6 @@
 # PlotLab
 
-**PlotLab v2.0** · Scientific plotting and data analysis in a web browser.
+**PlotLab v2.2** · Scientific plotting and data analysis in a web browser.
 
 ## Quick start
 
